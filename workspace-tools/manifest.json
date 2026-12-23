@@ -1,0 +1,139 @@
+{
+  "manifestVersion": 1,
+  "id": "@cortx-ai/workspace-tools",
+  "name": "Cortx Workspace Tools",
+  "version": "0.2.0",
+  "description": "Official workspace-scoped file, search, and shell tools for Cortx hosts.",
+  "runtime": {
+    "main": "dist/index.js",
+    "module": "esm"
+  },
+  "permissions": [
+    "filesystem.read",
+    "filesystem.write",
+    "process.spawn"
+  ],
+  "contributes": {
+    "runtime.workspaceProvider": [
+      {
+        "id": "provider",
+        "displayName": "Workspace Capability Provider",
+        "description": "Versioned files, Git, restricted terminal, browser preview, and Artifact service seam.",
+        "executable": true,
+        "metadata": {
+          "protocolVersion": 2,
+          "gitServiceVersion": 2,
+          "firstParty": true,
+          "versionLocked": true
+        }
+      }
+    ],
+    "runtime.toolProfile": [
+      {
+        "id": "none",
+        "displayName": "None",
+        "description": "Do not mount workspace tools.",
+        "executable": false,
+        "defaultOptions": {
+          "tools": []
+        }
+      },
+      {
+        "id": "read-only",
+        "displayName": "Read only",
+        "description": "Read and search the active workspace.",
+        "executable": false,
+        "defaultOptions": {
+          "tools": [
+            "@cortx-ai/workspace-tools/read",
+            "@cortx-ai/workspace-tools/grep",
+            "@cortx-ai/workspace-tools/find",
+            "@cortx-ai/workspace-tools/ls"
+          ]
+        }
+      },
+      {
+        "id": "coding",
+        "displayName": "Coding",
+        "description": "Read, edit, write, and run workspace commands.",
+        "executable": false,
+        "defaultOptions": {
+          "tools": [
+            "@cortx-ai/workspace-tools/read",
+            "@cortx-ai/workspace-tools/bash",
+            "@cortx-ai/workspace-tools/edit",
+            "@cortx-ai/workspace-tools/write"
+          ]
+        }
+      },
+      {
+        "id": "all",
+        "displayName": "All",
+        "description": "Mount all workspace file, search, and shell tools.",
+        "executable": false,
+        "defaultOptions": {
+          "tools": [
+            "@cortx-ai/workspace-tools/read",
+            "@cortx-ai/workspace-tools/bash",
+            "@cortx-ai/workspace-tools/edit",
+            "@cortx-ai/workspace-tools/write",
+            "@cortx-ai/workspace-tools/grep",
+            "@cortx-ai/workspace-tools/find",
+            "@cortx-ai/workspace-tools/ls"
+          ]
+        }
+      }
+    ],
+    "agent.tool": [
+      {
+        "id": "read",
+        "displayName": "Read File",
+        "description": "Read text files inside the active workspace.",
+        "executable": true,
+        "schema": { "fields": [{ "name": "workingDirectory", "type": "string", "label": "Working directory", "required": true, "minLength": 1 }] }
+      },
+      {
+        "id": "bash",
+        "displayName": "Shell Command",
+        "description": "Run shell commands scoped to the active workspace.",
+        "executable": true,
+        "schema": { "fields": [{ "name": "workingDirectory", "type": "string", "label": "Working directory", "required": true, "minLength": 1 }] }
+      },
+      {
+        "id": "edit",
+        "displayName": "Edit File",
+        "description": "Replace exact text in files inside the active workspace.",
+        "executable": true,
+        "schema": { "fields": [{ "name": "workingDirectory", "type": "string", "label": "Working directory", "required": true, "minLength": 1 }] }
+      },
+      {
+        "id": "write",
+        "displayName": "Write File",
+        "description": "Write files inside the active workspace.",
+        "executable": true,
+        "schema": { "fields": [{ "name": "workingDirectory", "type": "string", "label": "Working directory", "required": true, "minLength": 1 }] }
+      },
+      {
+        "id": "grep",
+        "displayName": "Grep",
+        "description": "Search file contents inside the active workspace.",
+        "executable": true,
+        "schema": { "fields": [{ "name": "workingDirectory", "type": "string", "label": "Working directory", "required": true, "minLength": 1 }] }
+      },
+      {
+        "id": "find",
+        "displayName": "Find Files",
+        "description": "Find files by name inside the active workspace.",
+        "executable": true,
+        "schema": { "fields": [{ "name": "workingDirectory", "type": "string", "label": "Working directory", "required": true, "minLength": 1 }] }
+      },
+      {
+        "id": "ls",
+        "displayName": "List Directory",
+        "description": "List directory contents inside the active workspace.",
+        "executable": true,
+        "schema": { "fields": [{ "name": "workingDirectory", "type": "string", "label": "Working directory", "required": true, "minLength": 1 }] }
+      }
+    ]
+  }
+}

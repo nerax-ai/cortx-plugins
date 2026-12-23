@@ -1,0 +1,39 @@
+{
+  "license": "MIT",
+  "name": "@cortx-ai/workspace-tools",
+  "version": "0.2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "manifest.json",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "build": "bun ../scripts/build-package.ts",
+    "lint": "bunx --bun tsc -p tsconfig.test.json --noEmit",
+    "typecheck": "bunx --bun tsc -p tsconfig.test.json --noEmit",
+    "test": "bun test test",
+    "test:contract": "bun test test/contract.test.ts",
+    "test:permissions": "bun test test/permissions.test.ts",
+    "test:process-tree": "bun test test/process-tree.test.ts",
+    "test:core-conformance": "bun test test/core-conformance.test.ts",
+    "prepack": "bun run build && bun ../scripts/verify-package-contract.ts .",
+    "test:pack": "bun ../scripts/test-pack.ts"
+  },
+  "peerDependencies": {
+    "@cortx/sdk": "^0.2.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

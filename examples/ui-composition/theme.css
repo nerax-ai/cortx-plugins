@@ -1,0 +1,6 @@
+.ops { color: #e7e9ee; background: #20242c; border: 1px solid #495260; border-radius: 10px; padding: 16px; margin: 8px 0; line-height: 1.55; }
+.ops h2 { margin: 0 0 8px; font-size: 17px; }
+.ops p { font-size: 13px; }
+.ops button, .ops input { font: inherit; padding: 7px 10px; color: inherit; background: #313a48; border: 1px solid #637083; border-radius: 5px; }
+.ops label { display: block; margin: 10px 0; }
+.ops pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }

@@ -1,0 +1,44 @@
+{
+  "license": "MIT",
+  "name": "@cortx-ai/plugins-workspace",
+  "version": "0.2.0",
+  "private": true,
+  "workspaces": [
+    "workspace-tools"
+  ],
+  "scripts": {
+    "clean": "bun run --cwd workspace-tools clean",
+    "lint": "bun run --cwd workspace-tools lint",
+    "typecheck": "bun run --cwd workspace-tools typecheck",
+    "test": "bun run --cwd workspace-tools test",
+    "test:contract": "bun run --cwd workspace-tools test:contract",
+    "test:permissions": "bun run --cwd workspace-tools test:permissions",
+    "test:process-tree": "bun run --cwd workspace-tools test:process-tree",
+    "test:core-conformance": "bun run --cwd workspace-tools test:core-conformance",
+    "build": "bun run --cwd workspace-tools build",
+    "prepack:all": "bun scripts/prepack-all.ts",
+    "test:pack": "bun scripts/test-pack.ts",
+    "test:ui-composition": "bun scripts/ui-composition.ts",
+    "example:ui-composition": "bun scripts/ui-composition.ts --serve"
+  },
+  "devDependencies": {
+    "@cortx/core": "file:../cortx/packages/core",
+    "@cortx/sdk": "file:../cortx/packages/sdk",
+    "@nerax-ai/logger": "file:../nerax/packages/logger",
+    "@nerax-ai/plugin": "file:../nerax/packages/plugin",
+    "@nerax-ai/storage": "file:../nerax/packages/storage",
+    "@synax-ai/sdk": "file:../synax/packages/sdk",
+    "@synax-ai/core": "file:../synax/packages/core",
+    "bun-types": "^1.3.14",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@cortx/core": "file:../cortx/packages/core",
+    "@cortx/sdk": "file:../cortx/packages/sdk",
+    "@nerax-ai/logger": "file:../nerax/packages/logger",
+    "@nerax-ai/plugin": "file:../nerax/packages/plugin",
+    "@nerax-ai/storage": "file:../nerax/packages/storage",
+    "@synax-ai/sdk": "file:../synax/packages/sdk",
+    "@synax-ai/core": "file:../synax/packages/core"
+  }
+}
