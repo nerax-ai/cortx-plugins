@@ -245,7 +245,7 @@ describe.skipIf(!['darwin', 'linux'].includes(process.platform))('failure-atomic
     expect((await stat(path)).mode & 0o7000).toBe(0o4000);
     await expect(files.writeBinary('file.txt', Buffer.from('replacement'))).rejects.toMatchObject({ code: 'workspace_secure_substrate_unavailable' });
     expect(await readFile(path, 'utf8')).toBe('original bytes');
-    expect(await readdir(root)).toEqual(['file.txt', 'pipe']);
+    expect((await readdir(root)).sort()).toEqual(['file.txt', 'pipe']);
   });
 
   test('does not commit or delete an externally substituted temporary entry', async () => {
