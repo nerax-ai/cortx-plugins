@@ -1,4 +1,4 @@
-import type { WorkspaceEnvironmentPolicy, WorkspaceIsolationKind, WorkspaceNetworkPolicy, WorkspacePlatform } from '@cortx/sdk';
+import type { WorkspaceEnvironmentPolicy, WorkspaceIsolationKind, WorkspaceNetworkPolicy, WorkspacePlatform } from '@cortx-ai/sdk';
 
 export interface RestrictedRunnerPolicy {
   root: string;

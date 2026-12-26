@@ -7,7 +7,7 @@ import type {
   WorkspaceGitDiffHunk,
   WorkspaceGitDiffLine,
   WorkspaceGitMutationAction,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import type { RestrictedCommandResult, RestrictedRunner } from '../restricted-runner/index.js';
 
 const GIT = '/usr/bin/git';

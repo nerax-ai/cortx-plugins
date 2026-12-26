@@ -1,4 +1,4 @@
-import type { Tool } from '@cortx/sdk';
+import type { Tool } from '@cortx-ai/sdk';
 import { isWorkspacePathError } from './path-safety.js';
 import { abortedToolResult, isToolAbortError, isToolAborted } from './signals.js';
 import { WorkspaceFileService } from './services/files.js';

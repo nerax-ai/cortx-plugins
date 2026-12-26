@@ -1,4 +1,4 @@
-import type { Tool } from '@cortx/sdk';
+import type { Tool } from '@cortx-ai/sdk';
 import { createRestrictedRunner } from './restricted-runner/index.js';
 import type { WorkspaceServicePolicy } from './services/policy.js';
 import { workspaceServicePolicy } from './services/policy.js';

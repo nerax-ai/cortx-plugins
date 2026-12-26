@@ -1,5 +1,5 @@
-import { Cortx } from '@cortx/core';
-import { createEmptyAgentRuntimeExtensions, type CortxContributionLease } from '@cortx/sdk';
+import { Cortx } from '@cortx-ai/core';
+import { createEmptyAgentRuntimeExtensions, type CortxContributionLease } from '@cortx-ai/sdk';
 import { noopLogger } from '@nerax-ai/logger';
 import { EffectScope, PluginRegistry, MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
 import { createOpsComposition, OPS_ID } from './ops.js';

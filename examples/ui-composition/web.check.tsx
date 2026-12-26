@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
-import type { UiProjection } from '@cortx/sdk/ui';
+import type { UiProjection } from '@cortx-ai/sdk/ui';
 import { Surface } from './web.js';
 
 const context = { async command() {}, async configure() {} };

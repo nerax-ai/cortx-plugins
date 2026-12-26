@@ -5,7 +5,7 @@ import {
   type CortxPluginContext,
   type JsonObject,
   type PluginManifest,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import manifest from '../manifest.json';
 import { createBashTool } from './bash.js';
 import { createReadTool } from './read.js';

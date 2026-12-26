@@ -22,8 +22,8 @@
     "example:ui-composition": "bun scripts/ui-composition.ts --serve"
   },
   "devDependencies": {
-    "@cortx/core": "file:../cortx/packages/core",
-    "@cortx/sdk": "file:../cortx/packages/sdk",
+    "@cortx-ai/core": "file:../cortx/packages/core",
+    "@cortx-ai/sdk": "file:../cortx/packages/sdk",
     "@nerax-ai/logger": "file:../nerax/packages/logger",
     "@nerax-ai/plugin": "file:../nerax/packages/plugin",
     "@nerax-ai/storage": "file:../nerax/packages/storage",
@@ -33,8 +33,8 @@
     "typescript": "^5.9.3"
   },
   "overrides": {
-    "@cortx/core": "file:../cortx/packages/core",
-    "@cortx/sdk": "file:../cortx/packages/sdk",
+    "@cortx-ai/core": "file:../cortx/packages/core",
+    "@cortx-ai/sdk": "file:../cortx/packages/sdk",
     "@nerax-ai/logger": "file:../nerax/packages/logger",
     "@nerax-ai/plugin": "file:../nerax/packages/plugin",
     "@nerax-ai/storage": "file:../nerax/packages/storage",

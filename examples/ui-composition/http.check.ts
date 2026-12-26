@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test';
 import { createHash } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
-import { CortxApiClient, SessionController } from '@cortx/client';
-import type { UiDirectory } from '@cortx/sdk/ui';
+import { CortxApiClient, SessionController } from '@cortx-ai/client';
+import type { UiDirectory } from '@cortx-ai/sdk/ui';
 import { startOpsServer } from './server.js';
 import { manageExtension } from './management.js';
 

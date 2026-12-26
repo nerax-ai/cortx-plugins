@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { useState } from 'react';
-import type { WebExtensionModule, WebMountContext } from '@cortx/client/web-extension';
-import type { UiProjection } from '@cortx/sdk/ui';
+import type { WebExtensionModule, WebMountContext } from '@cortx-ai/client/web-extension';
+import type { UiProjection } from '@cortx-ai/sdk/ui';
 
 export function Surface({ kind, context, projection }: { kind: string; context: Pick<WebMountContext, 'command' | 'configure'>; projection: Readonly<UiProjection> }) {
   const [notice, setNotice] = useState('');

@@ -2,7 +2,7 @@ import {
   normalizeLoopbackPreviewUrl,
   resolvePreviewNavigation,
   type WorkspaceContentProvenance,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 
 export interface WorkspacePreviewEndpointOwner {
   assertOwnsLoopbackEndpoint(processId: string, endpoint: ReturnType<typeof normalizeLoopbackPreviewUrl>): Promise<void>;

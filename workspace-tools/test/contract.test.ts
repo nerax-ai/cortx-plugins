@@ -6,7 +6,7 @@ import {
   validateManifest,
   validateOptions,
 } from '@nerax-ai/plugin';
-import { AGENT_TOOL, RUNTIME_TOOL_PROFILE, WORKSPACE_PROVIDER_CONTRIBUTION, type Tool } from '@cortx/sdk';
+import { AGENT_TOOL, RUNTIME_TOOL_PROFILE, WORKSPACE_PROVIDER_CONTRIBUTION, type Tool } from '@cortx-ai/sdk';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import manifest from '../manifest.json';
@@ -30,7 +30,7 @@ describe('workspace-tools declarative contract', () => {
     expect(pkg.main).toBe('./dist/index.js');
     expect(pkg.types).toBe('./dist/index.d.ts');
     expect(pkg.exports).toEqual({ '.': { types: './dist/index.d.ts', import: './dist/index.js' } });
-    expect(pkg.peerDependencies).toEqual({ '@cortx/sdk': '^0.2.0' });
+    expect(pkg.peerDependencies).toEqual({ '@cortx-ai/sdk': '^0.2.0' });
     expect(manifest.permissions).toEqual([...REQUIRED_PERMISSIONS]);
     expect(manifest.runtime).toEqual({ main: 'dist/index.js', module: 'esm' });
 

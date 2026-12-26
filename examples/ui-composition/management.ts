@@ -1,4 +1,4 @@
-import { authenticatedFetch, type HttpConnection } from '@cortx/client';
+import { authenticatedFetch, type HttpConnection } from '@cortx-ai/client';
 import type { PluginAdminAction, PluginAdminResult } from '@synax-ai/sdk';
 
 /** Acceptance is not completion. Observe the original operation, with a deadline. */

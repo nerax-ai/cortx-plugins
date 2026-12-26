@@ -17,7 +17,7 @@ const source = resolve(import.meta.dir, '../examples/ui-composition');
 const consumer = await mkdtemp(join(tmpdir(), `cortx-ops-${headless ? 'headless' : 'ui'}-`));
 const manifest = JSON.parse(await readFile(join(archives, 'sha256.json'), 'utf8')) as Record<string, { archive: string; sha256: string }>;
 const names = headless
-  ? ['@cortx/sdk', '@cortx/core', '@nerax-ai/plugin', '@nerax-ai/logger', '@nerax-ai/storage', '@synax-ai/sdk']
+  ? ['@cortx-ai/sdk', '@cortx-ai/core', '@nerax-ai/plugin', '@nerax-ai/logger', '@nerax-ai/storage', '@synax-ai/sdk']
   : Object.keys(manifest);
 const dependencies: Record<string, string> = {};
 const report: Record<string, { archive: string; sha256: string }> = {};
@@ -56,7 +56,7 @@ await rm(join(consumer, 'node_modules'), { recursive: true });
 await run(['bun', 'install', '--frozen-lockfile', '--ignore-scripts']);
 const lock = await readFile(join(consumer, 'bun.lock'), 'utf8');
 if (/workspace:|link:|\.\.\/(?:cortx|nerax|synax)\/packages/.test(lock)) throw new Error('Consumer lock leaked workspace sources');
-if (headless && /"(?:react|react-dom|ink|@cortx\/(?:client|tui|server|runtime))"/.test(lock)) throw new Error('Headless install leaked UI closure');
+if (headless && /"(?:react|react-dom|ink|@cortx-ai\/(?:client|tui|server|runtime))"/.test(lock)) throw new Error('Headless install leaked UI closure');
 await writeFile(join(consumer, 'package-proof.json'), JSON.stringify({ packages: report, headless, lockSha256: createHash('sha256').update(lock).digest('hex') }, null, 2));
 await run(['bun', '--no-env-file', 'node_modules/typescript/bin/tsc', '-p', headless ? 'example/tsconfig.headless.json' : 'example/tsconfig.json']);
 if (!headless) await run(['bun', '--no-env-file', 'example/build.ts']);

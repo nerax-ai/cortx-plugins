@@ -2,9 +2,9 @@ import { expect, test } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ProjectDomain, CortxRuntime } from '@cortx/runtime';
+import { ProjectDomain, CortxRuntime } from '@cortx-ai/runtime';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
-import type { AgentEvent } from '@cortx/sdk';
+import type { AgentEvent } from '@cortx-ai/sdk';
 import { createOpsComposition, OPS_ID, opsContributions } from './ops.js';
 import { controlledLanguage } from './language.js';
 

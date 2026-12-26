@@ -3,7 +3,7 @@ import type {
   WorkspaceEnvironmentPolicy,
   WorkspaceNetworkPolicy,
   WorkspaceProviderBoundary,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { realpath } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 

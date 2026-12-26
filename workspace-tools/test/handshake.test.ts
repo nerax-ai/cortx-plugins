@@ -10,7 +10,7 @@ import {
   type CortxContributionHostContext,
   type WorkspaceCapabilityProvider,
   type WorkspaceProviderBoundary,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { normalizeContributionDescriptors, EffectScope, runPluginFixtureHost } from '@nerax-ai/plugin';
 import manifest from '../manifest.json';
 import plugin from '../src';

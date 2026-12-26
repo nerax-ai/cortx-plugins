@@ -1,5 +1,5 @@
 import { definePlugin } from '@nerax-ai/plugin';
-import { defineContributionBinding, type InteractionResult, type CortxContributionConfig, type UiItem } from '@cortx/sdk';
+import { defineContributionBinding, type InteractionResult, type CortxContributionConfig, type UiItem } from '@cortx-ai/sdk';
 
 export const OPS_ID = 'ops-diagnostic';
 export const opsWebItems: UiItem[] = [

@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { open, type FileHandle } from 'node:fs/promises';
-import type { ToolContext, WorkspaceProviderBoundary } from '@cortx/sdk';
+import type { ToolContext, WorkspaceProviderBoundary } from '@cortx-ai/sdk';
 import type { RestrictedRunner } from '../src/restricted-runner/index.js';
 import { createProviderBoundary, workspaceServicePolicy } from '../src/services/policy.js';
 import { WorkspaceToolsProvider } from '../src/services/provider.js';

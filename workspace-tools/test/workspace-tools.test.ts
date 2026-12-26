@@ -3,7 +3,7 @@ import { describe, test, expect, beforeEach, afterEach } from 'bun:test';
 import { chmodSync, constants, mkdtempSync, mkdirSync, renameSync, rmSync, statSync, writeFileSync, existsSync, readFileSync, realpathSync, symlinkSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import type { ToolContext } from '@cortx/sdk';
+import type { ToolContext } from '@cortx-ai/sdk';
 import { createReadTool } from '../src/read';
 import { createWriteTool } from '../src/write';
 import { createEditTool } from '../src/edit';

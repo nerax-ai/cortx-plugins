@@ -3,7 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
-import { ProjectDomain, CortxRuntime } from '@cortx/runtime';
+import { ProjectDomain, CortxRuntime } from '@cortx-ai/runtime';
 import { createOpsComposition, OPS_ID, opsContributions } from './ops.js';
 import { controlledLanguage } from './language.js';
 import { PassThrough, Writable } from 'node:stream';

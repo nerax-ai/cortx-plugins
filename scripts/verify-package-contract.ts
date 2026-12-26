@@ -25,8 +25,8 @@ if (pkg.exports?.['.']?.import !== './dist/index.js' || pkg.exports?.['.']?.type
   throw new Error('package exports must point only at dist');
 }
 const workspacePackage = JSON.parse(readFileSync(join(packageRoot, '..', 'package.json'), 'utf8'));
-if (pkg.peerDependencies?.['@cortx/sdk'] !== '^0.2.0' || !workspacePackage.devDependencies?.['@cortx/sdk']) {
-  throw new Error('package must coordinate @cortx/sdk as a package peer and workspace development dependency');
+if (pkg.peerDependencies?.['@cortx-ai/sdk'] !== '^0.2.0' || !workspacePackage.devDependencies?.['@cortx-ai/sdk']) {
+  throw new Error('package must coordinate @cortx-ai/sdk as a package peer and workspace development dependency');
 }
 
 const normalized = normalizeContributionDescriptors(manifest.contributes ?? {});
@@ -67,8 +67,9 @@ try {
   }
 } finally { await fixture.close(); }
 
-for (const file of ['dist/index.js', 'dist/index.js.map', 'dist/index.d.ts']) {
+for (const file of ['dist/index.js', 'dist/LICENSE.semver', 'dist/index.d.ts']) {
   if (!existsSync(join(packageRoot, file))) throw new Error(`missing ${basename(file)}`);
 }
 const topLevel = readdirSync(packageRoot);
 if (topLevel.some((name) => name === 'bun.lock' || name === 'bun.lockb')) throw new Error('leaf lockfile is forbidden');
+if (existsSync(join(packageRoot, 'dist/index.js.map'))) throw new Error('Unexpected release source map');

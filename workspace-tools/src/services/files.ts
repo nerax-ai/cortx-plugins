@@ -1,7 +1,7 @@
 import { lstat, readdir, realpath, type FileHandle } from 'node:fs/promises';
 import { constants, type BigIntStats } from 'node:fs';
 import { basename, join, relative } from 'node:path';
-import type { WorkspaceFileEntry, WorkspaceSearchMatch } from '@cortx/sdk';
+import type { WorkspaceFileEntry, WorkspaceSearchMatch } from '@cortx-ai/sdk';
 import {
   createWorkspaceDirectoryNoFollow,
   isWorkspacePathError,

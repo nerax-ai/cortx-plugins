@@ -18,7 +18,7 @@ test('the same Extension runs from a UI-free install without fake approval', asy
     assert.equal(host.snapshot().lifecycleCalls, 1);
     assert.deepEqual(host.snapshot().reports[0]?.interaction, { status: 'unavailable' });
     assert.equal(host.snapshot().reports[0]?.mode, 'summary');
-    for (const name of ['react', 'ink', '@cortx/tui', '@cortx/client', '@cortx/server']) {
+    for (const name of ['react', 'ink', '@cortx-ai/tui', '@cortx-ai/client', '@cortx-ai/server']) {
       assert.throws(() => import.meta.resolve(name));
     }
   } finally { await host.close(); await rm(root, { recursive: true, force: true }); }

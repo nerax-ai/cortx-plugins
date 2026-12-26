@@ -1,4 +1,4 @@
-import type { AgentLanguageClient } from '@cortx/sdk';
+import type { AgentLanguageClient } from '@cortx-ai/sdk';
 
 /** Deterministic offline driver. It is intentionally not a provider or model mock registry. */
 export const controlledLanguage: AgentLanguageClient = {

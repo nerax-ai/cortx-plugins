@@ -2,8 +2,8 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MemoryPluginSecretsBackend, createMemoryPluginRuntimeDomain } from '@nerax-ai/plugin';
-import { ProjectDomain, ProductDomainService, MemoryProductDomainRepository } from '@cortx/runtime';
-import { createServerRuntime, authorizeWebExtensionAssets } from '@cortx/server';
+import { ProjectDomain, ProductDomainService, MemoryProductDomainRepository } from '@cortx-ai/runtime';
+import { createServerRuntime, authorizeWebExtensionAssets } from '@cortx-ai/server';
 import { createOpsComposition, OPS_ID, opsContributions, opsWebItems } from './ops.js';
 import { controlledLanguage } from './language.js';
 

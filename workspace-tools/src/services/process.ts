@@ -1,4 +1,4 @@
-import type { BrowserPreviewEndpoint, PortableProcessOutputChunk, WorkspaceProcessState } from '@cortx/sdk';
+import type { BrowserPreviewEndpoint, PortableProcessOutputChunk, WorkspaceProcessState } from '@cortx-ai/sdk';
 import type { RestrictedProcess, RestrictedRunner } from '../restricted-runner/index.js';
 import { appendFileSync, createReadStream, mkdtempSync, rmSync } from 'node:fs';
 import { execFile } from 'node:child_process';

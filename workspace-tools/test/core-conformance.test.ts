@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { agentLoop, AgentLoopController } from '@cortx/core';
-import { createEmptyAgentRuntimeExtensions, type AgentEvent, type AgentLifecycleContribution, type Tool } from '@cortx/sdk';
+import { agentLoop, AgentLoopController } from '@cortx-ai/core';
+import { createEmptyAgentRuntimeExtensions, type AgentEvent, type AgentLifecycleContribution, type Tool } from '@cortx-ai/sdk';
 import { EffectScope, runPluginFixtureHost } from '@nerax-ai/plugin';
 import plugin from '../src/index';
 

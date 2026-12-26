@@ -42,7 +42,7 @@ workbench browser.
 Use Bun 1.3.14 or a compatible version. Supply a directory of built packages, not
 source. Its `sha256.json` maps package names to
 `{ "archive": "package.tgz", "sha256": "64-digit hex digest" }`. Include
-`@cortx/{sdk,core,client,runtime,server,tui}`, `@nerax-ai/{logger,storage,plugin}`
+`@cortx-ai/{sdk,core,client,runtime,server,tui}`, `@nerax-ai/{logger,storage,plugin}`
 and `@synax-ai/{sdk,core}`.
 
 ```sh

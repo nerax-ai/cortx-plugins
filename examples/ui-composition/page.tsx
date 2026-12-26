@@ -1,8 +1,8 @@
 import { createRoot } from 'react-dom/client';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { CortxApiClient, SessionController, authenticatedFetch } from '@cortx/client';
-import { WebExtensionRuntime, type WebMount, type WebUiContribution } from '@cortx/client/web-extension';
-import type { UiProjection } from '@cortx/sdk/ui';
+import { CortxApiClient, SessionController, authenticatedFetch } from '@cortx-ai/client';
+import { WebExtensionRuntime, type WebMount, type WebUiContribution } from '@cortx-ai/client/web-extension';
+import type { UiProjection } from '@cortx-ai/sdk/ui';
 import { manageExtension } from './management.js';
 
 const api = new CortxApiClient('ops-example-only', location.origin);

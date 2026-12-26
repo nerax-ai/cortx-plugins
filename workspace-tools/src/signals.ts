@@ -1,4 +1,4 @@
-import type { ToolResult } from '@cortx/sdk';
+import type { ToolResult } from '@cortx-ai/sdk';
 
 export const ABORTED_TOOL_RESULT: Readonly<ToolResult> = Object.freeze({
   success: false,

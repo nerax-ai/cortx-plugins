@@ -2,6 +2,11 @@
 
 Official workspace-scoped tools for Cortx.
 
+Use Bun 1.3.14 or newer to run the plugin. Installing it with npm does not install Bun.
+Node.js can import the package, but secure file mutations require Bun FFI on supported
+macOS or Linux x64 hosts. They fail closed when the required primitives are unavailable.
+Shell commands have separate sandbox requirements described below.
+
 The package is version-locked first-party infrastructure. It contributes one executable
 `runtime.workspaceProvider` in addition to Agent tools and profiles. Cortx Runtime owns
 the provider Host scope, performs the protocol/capability handshake, and shares one
@@ -133,7 +138,7 @@ two-tab interactions. Package tests do not establish browser acceptance.
 
 The package publishes Bun ESM JavaScript and declarations from `dist`. Package exports
 and the Manifest runtime both point to `dist/index.js`. The tarball contains only
-`dist`, `manifest.json`, `README.md`, and package metadata; source, tests, locks, and
+`dist`, `manifest.json`, `LICENSE`, `README.md`, and package metadata; source, tests, locks, and
 TypeScript configuration are excluded.
 
 ## Development

@@ -6,7 +6,7 @@ import {
   type WorkspaceProviderBoundary,
   type WorkspaceProviderHandshakeRequest,
   type WorkspaceRequestContext,
-} from '@cortx/sdk';
+} from '@cortx-ai/sdk';
 import { createRestrictedRunner, type RestrictedRunner } from '../restricted-runner/index.js';
 import {
   secureWorkspaceFileSubstrateAvailable,

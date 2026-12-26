@@ -182,12 +182,12 @@ function auditPluginArchive(archive: string): void {
     entry.includes('/src/') || entry.includes('/test/') || /(?:bun\.lockb?|tsconfig[^/]*\.json|\.tsbuildinfo)$/.test(entry),
   );
   if (forbidden.length) throw new Error(`${basename(archive)} contains forbidden files: ${forbidden.join(', ')}`);
-  for (const required of ['package/package.json', 'package/manifest.json', 'package/README.md', 'package/dist/index.js', 'package/dist/index.d.ts']) {
+  for (const required of ['package/package.json', 'package/manifest.json', 'package/LICENSE', 'package/README.md', 'package/dist/LICENSE.semver', 'package/dist/index.js', 'package/dist/index.d.ts']) {
     if (!entries.includes(required)) throw new Error(`${basename(archive)} is missing ${required}`);
   }
   const outsideAllowlist = entries.filter((entry) =>
     !entry.startsWith('package/dist/') &&
-    !['package/package.json', 'package/manifest.json', 'package/README.md'].includes(entry),
+    !['package/package.json', 'package/manifest.json', 'package/LICENSE', 'package/README.md', 'package/dist/LICENSE.semver'].includes(entry),
   );
   if (outsideAllowlist.length) throw new Error(`${basename(archive)} contains non-allowlisted files: ${outsideAllowlist.join(', ')}`);
 }
@@ -276,11 +276,11 @@ import { join } from 'node:path';
 import { existsSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import plugin, { WORKSPACE_TOOL_IDS } from '@cortx-ai/workspace-tools';
-import { WORKSPACE_PROVIDER_CONTRIBUTION } from '@cortx/sdk';
+import { WORKSPACE_PROVIDER_CONTRIBUTION } from '@cortx-ai/sdk';
 import { createFilesystemPluginRegistry, EffectScope, MemoryPluginSecretsBackend } from '@nerax-ai/plugin';
 
 const consumerRoot = realpathSync(import.meta.dir) + '/';
-for (const name of ['@cortx-ai/workspace-tools', '@cortx/core', '@cortx/sdk', '@nerax-ai/plugin', '@synax-ai/core']) {
+for (const name of ['@cortx-ai/workspace-tools', '@cortx-ai/core', '@cortx-ai/sdk', '@nerax-ai/plugin', '@synax-ai/core']) {
   if (!realpathSync(fileURLToPath(import.meta.resolve(name))).startsWith(consumerRoot)) {
     throw new Error('packed dependency escaped the isolated consumer: ' + name);
   }
@@ -342,6 +342,11 @@ try {
   const write = retained.find(({ tool }) => tool.name === 'write').tool;
   assert.equal((await write.execute({ path: 'before-uninstall.txt', content: 'active' }, toolContext)).success, true);
   assert.equal(existsSync(join(import.meta.dir, 'before-uninstall.txt')), true);
+  const edit = retained.find(({ tool }) => tool.name === 'edit').tool;
+  const read = retained.find(({ tool }) => tool.name === 'read').tool;
+  const path = 'before-uninstall.txt';
+  assert.equal((await edit.execute({ path, oldText: 'active', newText: 'updated' }, toolContext)).success, true);
+  assert.equal((await read.execute({ path }, toolContext)).output, 'updated');
 
   const removed = await registry.uninstall('@cortx-ai/workspace-tools');
   assert.equal(removed.accepted, true);
@@ -370,8 +375,8 @@ console.log('packed workspace-tools lifecycle ok:', WORKSPACE_TOOL_IDS.length, '
 
 function declarationConsumer(): string {
   return `import plugin, { createBashTool, WORKSPACE_TOOL_IDS } from '@cortx-ai/workspace-tools';
-import type { CortxPluginContext, Tool } from '@cortx/sdk';
-import { agentLoop, createEmptyAgentRuntimeExtensions } from '@cortx/core';
+import type { CortxPluginContext, Tool } from '@cortx-ai/sdk';
+import { agentLoop, createEmptyAgentRuntimeExtensions } from '@cortx-ai/core';
 const setup: (ctx: CortxPluginContext) => void | Promise<void> = plugin.setup;
 const tool: Tool = createBashTool('.');
 const tools: Parameters<typeof agentLoop>[0]['tools'] = [tool];
